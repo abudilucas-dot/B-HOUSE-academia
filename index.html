@@ -2,14 +2,13 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Conheça a B House Bodybuilding, clube de treinamento all-inclusive em Maringá. Veja a estrutura, os horários e como agendar sua visita.">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080f1d">
   <title>B HOUSE BODYBUILDING</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body id="inicio">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -21,7 +20,7 @@
       </a>
       <nav class="navigation" aria-label="Menu principal">
         <a href="#estrutura">Estrutura</a>
-        <a href="#avaliacoes">Avaliações</a>
+        <a href="#primeira-visita">Primeira visita</a>
         <a href="#visite">Como chegar</a>
       </nav>
       <a class="button button-small" href="https://wa.link/clzkh6">Agendar aula</a>
@@ -32,17 +31,26 @@
     <section class="hero" aria-labelledby="titulo">
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span aria-hidden="true"></span> Maringá, Paraná</p>
+          <p class="eyebrow">Clube de treinamento · Maringá</p>
           <h1 id="titulo"><span>B HOUSE</span> <span class="hero-highlight">BODYBUILDING</span></h1>
-          <p class="hero-description">O primeiro clube de treinamento all-inclusive do Paraná. Conheça a unidade da Av. Laguna e experimente a estrutura da B House.</p>
+          <p class="hero-description">O primeiro clube de treinamento all-inclusive do Paraná. Conheça a unidade da Av. Laguna e agende sua aula experimental.</p>
           <div class="actions">
             <a class="button" href="https://wa.link/clzkh6">Agendar aula experimental</a>
             <a class="button button-outline" href="#estrutura">Conhecer a estrutura</a>
           </div>
         </div>
-        <div class="hero-photo" role="img" aria-label="Vista do salão de musculação da B House Bodybuilding, com máquinas e pesos livres"></div>
+        <figure class="hero-photo">
+          <img src="assets/bhouse-foto-1.jpg" width="900" height="1600" fetchpriority="high" alt="Salão da B House Bodybuilding, com máquinas e pesos livres">
+          <figcaption>Salão de musculação <span>Unidade Av. Laguna</span></figcaption>
+        </figure>
       </div>
     </section>
+
+    <nav class="shell quick-links" aria-label="Informações da unidade">
+      <a href="#visite"><span>Localização</span><strong>Av. Laguna, 1508</strong></a>
+      <a href="#horarios"><span>Segunda a sexta</span><strong>5h às 22h</strong></a>
+      <a href="#avaliacoes"><span>Avaliações no Google</span><strong>3,9 de 5 <span aria-hidden="true">★</span></strong></a>
+    </nav>
 
     <section class="section shell" id="estrutura" aria-labelledby="titulo-estrutura">
       <p class="eyebrow">Treinamento all-inclusive</p>
@@ -51,21 +59,21 @@
       <div class="gallery">
         <a class="gallery-card" href="assets/bhouse-foto-1.jpg" target="_blank" rel="noopener" aria-label="Área de musculação, abrir foto em nova aba">
           <img src="assets/bhouse-foto-1.jpg" width="900" height="1600" alt="" loading="lazy">
-          <span>Musculação</span>
+          <span><strong>Musculação</strong><small>Máquinas e pesos livres</small></span>
         </a>
         <a class="gallery-card" href="assets/bhouse-foto-3.jpg" target="_blank" rel="noopener" aria-label="Sala de pilates, abrir foto em nova aba">
           <img src="assets/bhouse-foto-3.jpg" width="1200" height="1600" alt="" loading="lazy">
-          <span>Sala de pilates</span>
+          <span><strong>Sala de pilates</strong></span>
         </a>
         <a class="gallery-card" href="assets/bhouse-foto-4.jpg" target="_blank" rel="noopener" aria-label="Armários do vestiário, abrir foto em nova aba">
           <img src="assets/bhouse-foto-4.jpg" width="1200" height="1600" alt="" loading="lazy">
-          <span>Vestiários</span>
-        </a>
-        <a class="gallery-card" href="https://www.google.com/maps/search/?api=1&amp;query=B+House+Bodybuilding+Av.+Laguna+1508+Maring%C3%A1" target="_blank" rel="noopener" aria-label="Vídeo de 15 segundos, abrir perfil da B House no Google Maps em nova aba">
-          <img src="assets/bhouse-foto-2.jpg" width="720" height="1134" alt="" loading="lazy">
-          <span>Vídeo no Google <small>Prévia · 0:15</small></span>
+          <span><strong>Vestiários</strong></span>
         </a>
       </div>
+      <a class="gallery-video" href="https://www.google.com/maps/search/?api=1&amp;query=B+House+Bodybuilding+Av.+Laguna+1508+Maring%C3%A1" target="_blank" rel="noopener" aria-label="Vídeo de 15 segundos, abrir perfil da B House no Google Maps em nova aba">
+        <img src="assets/bhouse-foto-2.jpg" width="720" height="1134" alt="" loading="lazy">
+        <span><strong>Vídeo da unidade no Google Maps</strong><small>Prévia de 15 segundos</small></span>
+      </a>
     </section>
 
     <section class="section reviews" id="avaliacoes" aria-labelledby="titulo-avaliacoes">
@@ -94,7 +102,30 @@
       </div>
     </section>
 
-    <section class="section shell" id="visite" aria-labelledby="titulo-visite">
+    <section class="section shell first-visit" id="primeira-visita" aria-labelledby="titulo-primeira-visita">
+      <div>
+        <p class="eyebrow">Aula experimental</p>
+        <h2 id="titulo-primeira-visita">Sua primeira visita</h2>
+        <p class="section-intro">Combine um horário com a equipe e conheça de perto a unidade de Maringá.</p>
+        <a class="button" href="https://wa.link/clzkh6">Agendar pelo WhatsApp</a>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Como agendo minha aula experimental?</summary>
+          <p>Fale com a equipe pelo <a href="https://wa.link/clzkh6">WhatsApp</a> para combinar o dia, o horário e saber o que levar.</p>
+        </details>
+        <details>
+          <summary>O que vou encontrar na unidade?</summary>
+          <p>A unidade da Av. Laguna tem salão de musculação, sala de pilates, sauna e vestiários. Veja as <a href="#estrutura">fotos da estrutura</a>.</p>
+        </details>
+        <details>
+          <summary>Posso visitar no fim de semana?</summary>
+          <p>Confira os <a href="#horarios">horários de sábado e domingo</a> e combine a aula experimental com a equipe.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section shell visit-section" id="visite" aria-labelledby="titulo-visite">
       <p class="eyebrow">Unidade Av. Laguna</p>
       <h2 id="titulo-visite">Venha treinar na B House</h2>
       <div class="visit-grid">
@@ -110,7 +141,7 @@
             <a class="button button-outline" href="https://wa.link/clzkh6">WhatsApp</a>
           </div>
         </article>
-        <article class="info-card">
+        <article class="info-card" id="horarios">
           <h3>Horário de funcionamento</h3>
           <dl class="hours">
             <div><dt>Segunda a sexta</dt><dd>5h às 22h</dd></div>
