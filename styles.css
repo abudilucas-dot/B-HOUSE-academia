@@ -342,30 +342,9 @@ h3 {
 
 .gallery-card > span { padding: .8rem 1rem; }
 .gallery-card strong { font: 700 clamp(1.55rem, 3.1vw, 2.5rem)/1 var(--display); }
-.gallery-card small, .gallery-video small { display: block; color: #d6e2f5; font-size: .875rem; }
+.gallery-card small { display: block; color: #d6e2f5; font-size: .875rem; }
 
-.gallery-video {
-  display: flex;
-  align-items: center;
-  gap: .85rem;
-  width: fit-content;
-  margin-top: 1rem;
-  padding: .4rem .9rem .4rem .4rem;
-  border: 1px solid var(--border);
-  border-radius: .4rem;
-  background: var(--surface);
-  font-size: .9rem;
-  text-decoration: none;
-}
-
-.gallery-video img {
-  width: 3.2rem;
-  height: 3.15rem;
-  object-fit: cover;
-  border-radius: .2rem;
-}
-
-.gallery-card:hover, .gallery-video:hover, .rating:hover { border-color: var(--accent); }
+.gallery-card:hover, .rating:hover { border-color: var(--accent); }
 
 .reviews {
   border-block: 1px solid var(--border);
