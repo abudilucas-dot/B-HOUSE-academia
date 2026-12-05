@@ -12,21 +12,37 @@
       const navigation = performance.getEntriesByType('navigation')[0]
       const isHome = () => !location.hash || location.hash === '#inicio'
 
-      if (navigation?.type === 'reload' && isHome()) {
-        // Evita que a posição salva esconda a abertura atrás do cabeçalho.
+      if (isHome() && navigation?.type !== 'back_forward') {
+        const guard = new AbortController()
+        const { signal } = guard
+        const isReload = navigation?.type === 'reload'
         const previousRestoration = history.scrollRestoration
-        history.scrollRestoration = 'manual'
+        if (isReload) history.scrollRestoration = 'manual'
+
+        function stop() {
+          if (signal.aborted) return
+          guard.abort()
+          if (isReload) history.scrollRestoration = previousRestoration
+        }
+
+        function showTop() {
+          if (!signal.aborted && isHome() && window.scrollY > 0) window.scrollTo(0, 0)
+        }
+
+        // O navegador embutido ainda pode restaurar a rolagem após a pintura.
+        for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'pagehide']) {
+          window.addEventListener(event, stop, { passive: true, signal })
+        }
+        window.addEventListener('scroll', showTop, { passive: true, signal })
         window.addEventListener('pageshow', () => {
-          requestAnimationFrame(() => {
-            if (isHome()) window.scrollTo(0, 0)
-            history.scrollRestoration = previousRestoration
-          })
-        }, { once: true })
+          requestAnimationFrame(showTop)
+          setTimeout(stop, 1400)
+        }, { once: true, signal })
       }
     }
   </script>
   <link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="gallery.js" defer></script>
 </head>
 <body id="inicio">
