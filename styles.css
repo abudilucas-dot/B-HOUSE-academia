@@ -231,6 +231,27 @@ h1 span { display: block; }
   background: var(--surface);
 }
 
+.hero-photo-link {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+
+.hero-photo-link:focus-visible { outline-offset: -4px; }
+.hero-photo:hover { border-color: var(--accent); }
+
+.hero-photo-action {
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  padding: .4rem .65rem;
+  border: 1px solid #617698;
+  border-radius: .3rem;
+  background: #0a1425;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
 .hero-photo img, .gallery-card img {
   width: 100%;
   height: 100%;
@@ -241,6 +262,7 @@ h1 span { display: block; }
 
 .hero-photo figcaption {
   position: absolute;
+  pointer-events: none;
   right: .8rem;
   bottom: .8rem;
   left: .8rem;
@@ -345,6 +367,70 @@ h3 {
 .gallery-card small { display: block; color: #d6e2f5; font-size: .875rem; }
 
 .gallery-card:hover, .rating:hover { border-color: var(--accent); }
+
+html:has(.photo-viewer[open]) { overflow: hidden; }
+
+.photo-viewer {
+  position: fixed;
+  display: none;
+  width: min(64rem, calc(100% - 1.5rem));
+  max-width: calc(100% - max(.75rem, env(safe-area-inset-left)) - max(.75rem, env(safe-area-inset-right)));
+  height: min(52rem, calc(100vh - 2rem));
+  height: min(52rem, calc(100dvh - max(1rem, env(safe-area-inset-top)) - max(1rem, env(safe-area-inset-bottom))));
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.photo-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.photo-viewer::backdrop { background: #050914df; }
+
+.photo-viewer-header, .photo-viewer-controls {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: clamp(.55rem, 1.75vw, .9rem);
+}
+
+.photo-viewer-header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.photo-viewer-header h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  text-transform: none;
+}
+
+.photo-viewer-header span { color: var(--muted); font-size: .875rem; }
+
+.photo-viewer-image {
+  min-height: 0;
+  padding: .45rem;
+  background: var(--background);
+}
+
+.photo-viewer-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.photo-viewer-controls {
+  justify-content: center;
+  border-top: 1px solid var(--border);
+}
 
 .reviews {
   border-block: 1px solid var(--border);

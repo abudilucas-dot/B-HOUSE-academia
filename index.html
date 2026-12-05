@@ -8,7 +8,8 @@
   <meta name="theme-color" content="#080f1d">
   <title>B HOUSE BODYBUILDING</title>
   <link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="gallery.js" defer></script>
 </head>
 <body id="inicio">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -40,7 +41,10 @@
           </div>
         </div>
         <figure class="hero-photo">
-          <img src="assets/musculacao.webp" width="1080" height="1920" fetchpriority="high" alt="Salão da B House Bodybuilding, com máquinas e pesos livres">
+          <a class="hero-photo-link" href="assets/musculacao.webp" target="_blank" rel="noopener" data-photo aria-label="Ampliar foto principal da musculação">
+            <img src="assets/musculacao.webp" width="1080" height="1920" fetchpriority="high" alt="Salão da B House Bodybuilding, com máquinas e pesos livres">
+            <span class="hero-photo-action">Ampliar foto</span>
+          </a>
           <figcaption>Salão de musculação <span>Unidade Av. Laguna</span></figcaption>
         </figure>
       </div>
@@ -57,15 +61,15 @@
       <h2 id="titulo-estrutura">Conheça a estrutura</h2>
       <p class="section-intro">Veja o espaço de musculação, a sala de pilates e os vestiários. A unidade também conta com sauna e banheiros.</p>
       <div class="gallery">
-        <a class="gallery-card" href="assets/musculacao.webp" target="_blank" rel="noopener" aria-label="Área de musculação, abrir foto em nova aba">
+        <a class="gallery-card" href="assets/musculacao.webp" target="_blank" rel="noopener" data-photo="Musculação" aria-label="Ampliar foto da musculação">
           <img src="assets/musculacao.webp" width="1080" height="1920" alt="" loading="lazy">
           <span><strong>Musculação</strong><small>Máquinas e pesos livres</small></span>
         </a>
-        <a class="gallery-card" href="assets/pilates.webp" target="_blank" rel="noopener" aria-label="Sala de pilates, abrir foto em nova aba">
+        <a class="gallery-card" href="assets/pilates.webp" target="_blank" rel="noopener" data-photo="Sala de pilates" aria-label="Ampliar foto da sala de pilates">
           <img src="assets/pilates.webp" width="1400" height="1867" alt="" loading="lazy">
           <span><strong>Sala de pilates</strong></span>
         </a>
-        <a class="gallery-card" href="assets/vestiarios.webp" target="_blank" rel="noopener" aria-label="Armários do vestiário, abrir foto em nova aba">
+        <a class="gallery-card" href="assets/vestiarios.webp" target="_blank" rel="noopener" data-photo="Vestiários" aria-label="Ampliar foto dos vestiários">
           <img src="assets/vestiarios.webp" width="1400" height="1867" alt="" loading="lazy">
           <span><strong>Vestiários</strong></span>
         </a>
@@ -164,5 +168,24 @@
       <a href="#inicio">Voltar ao início</a>
     </div>
   </footer>
+
+  <dialog class="photo-viewer" aria-label="Fotos da B House Bodybuilding">
+    <header class="photo-viewer-header">
+      <div aria-live="polite" aria-atomic="true">
+        <h2 data-photo-title>Musculação</h2>
+        <span data-photo-count>1 de 3</span>
+      </div>
+      <form method="dialog">
+        <button class="button button-outline" autofocus>Fechar</button>
+      </form>
+    </header>
+    <div class="photo-viewer-image">
+      <img src="assets/musculacao.webp" alt="Musculação">
+    </div>
+    <div class="photo-viewer-controls">
+      <button class="button button-outline" type="button" data-photo-prev>Anterior</button>
+      <button class="button" type="button" data-photo-next>Próxima</button>
+    </div>
+  </dialog>
 </body>
 </html>
