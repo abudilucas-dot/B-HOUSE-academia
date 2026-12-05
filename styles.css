@@ -101,10 +101,9 @@ address { font-style: normal; }
   position: absolute;
   top: 50%;
   left: 50%;
-  /* Enquadra a marca dentro do círculo, sem exibir o anel do Instagram. */
-  width: 156%;
+  width: 112%;
   height: auto;
-  transform: translate(-50%, -52%);
+  transform: translate(-50%, -50%);
 }
 
 .navigation {
