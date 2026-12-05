@@ -544,7 +544,9 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 }
 
 @media (max-width: 44rem) {
-  :root { --nav-clearance: 7rem; }
+  :root { --nav-clearance: .75rem; }
+
+  .site-header { position: relative; }
 
   .header-inner {
     flex-wrap: wrap;
