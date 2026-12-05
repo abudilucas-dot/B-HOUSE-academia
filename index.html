@@ -7,6 +7,24 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#080f1d">
   <title>B HOUSE BODYBUILDING</title>
+  <script>
+    {
+      const navigation = performance.getEntriesByType('navigation')[0]
+      const isHome = () => !location.hash || location.hash === '#inicio'
+
+      if (navigation?.type === 'reload' && isHome()) {
+        // Evita que a posição salva esconda a abertura atrás do cabeçalho.
+        const previousRestoration = history.scrollRestoration
+        history.scrollRestoration = 'manual'
+        window.addEventListener('pageshow', () => {
+          requestAnimationFrame(() => {
+            if (isHome()) window.scrollTo(0, 0)
+            history.scrollRestoration = previousRestoration
+          })
+        }, { once: true })
+      }
+    }
+  </script>
   <link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=4">
   <script src="gallery.js" defer></script>
